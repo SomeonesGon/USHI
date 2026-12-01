@@ -1,0 +1,96 @@
+x-common-environment: &common_environment
+  PUID: "${PUID:-1000}"
+  PGID: "${PGID:-1000}"
+  TZ: "${TZ:-America/Mexico_City}"
+
+services:
+# ============================================================
+  # Anki Sync Server
+  # ============================================================
+
+  anki-sync-server:
+    image: chrislongros/anki-sync-server-enhanced:26.05
+    container_name: anki-sync
+    environment:
+      <<: *common_environment
+      SYNC_USER1: "${ANKI_SYNC_USER1:?Set ANKI_SYNC_USER1 in the root .env}"
+      SYNC_USER2: "${ANKI_SYNC_USER2:?Set ANKI_SYNC_USER2 in the root .env}"
+      BACKUP_ENABLED: "${ANKI_BACKUP_ENABLED:-true}"
+      METRICS_ENABLED: "${ANKI_METRICS_ENABLED:-true}"
+      DASHBOARD_ENABLED: "${ANKI_DASHBOARD_ENABLED:-true}"
+      DASHBOARD_AUTH: "${ANKI_DASHBOARD_AUTH:?Set ANKI_DASHBOARD_AUTH in the root .env}"
+      MAX_SYNC_PAYLOAD_MEGS: "${ANKI_MAX_SYNC_PAYLOAD_MEGS:-5000}"
+    ports:
+      - "${ANKI_SYNC_HTTP_PORT:-8080}:8080"
+      - "${ANKI_SYNC_HTTPS_PORT:-8443}:8443"
+      - "${ANKI_SYNC_DASHBOARD_PORT:-8082}:8081"
+      - "${ANKI_SYNC_METRICS_PORT:-9090}:9090"
+    volumes:
+      - anki_data:/data
+      - anki_backups:/backups
+    networks:
+      - media-bridge
+    restart: always
+
+
+  # ============================================================
+  # Anki Desktop (Web UI / AnkiConnect)
+  # ============================================================
+
+  anki-desktop:
+    image: ghcr.io/someonesgon/anki-desktop-docker:latest
+    container_name: anki-desktop
+    network_mode: host
+    environment:
+      <<: *common_environment
+      DOCKER_MODS: linuxserver/mods:universal-package-install
+      INSTALL_PACKAGES: fonts-noto-cjk
+      ANKI_SYNC_SERVER: "http://127.0.0.1:${ANKI_SYNC_HTTP_PORT:-8080}"
+      ANKICONNECT_ENABLED: "true"
+      ANKICONNECT_PORT: "${ANKI_CONNECT_PORT:-8765}"
+      ANKIBEACON_ENABLED: "true"
+      # Send note-added events to Nagare so it can enrich browser-mined cards.
+      ANKIBEACON_URL: "${ANKIBEACON_URL:-http://127.0.0.1:9470/anki/events}"
+      LOCALAUDIO_ENABLED: "true"
+      LOCALAUDIO_PORT: "${ANKI_LOCALAUDIO_PORT:-5050}"
+    volumes:
+      - anki_desktop_config:/config
+    security_opt:
+      - seccomp=unconfined
+    shm_size: "1gb"
+    restart: always
+
+volumes:
+
+# ------------------------------------------------------------
+  # Anki Desktop
+  # ------------------------------------------------------------
+
+  anki_desktop_config:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ../config/anki/desktop
+
+
+  # ------------------------------------------------------------
+  # Anki Sync Server
+  # ------------------------------------------------------------
+
+  anki_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ../config/anki/data
+
+  anki_backups:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ../config/anki/backups
+networks:
+    media-bridge:
+        name: "${DOCKER_NETWORK_NAME:-anki-network}"

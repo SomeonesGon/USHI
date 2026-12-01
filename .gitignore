@@ -1,0 +1,59 @@
+# Local deployment settings and credentials.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Never commit service state, databases, user profiles, or downloaded content.
+/config/**
+!/config/**/
+!/config/**/.gitkeep
+/metadata/**
+!/metadata/**/
+!/metadata/**/.gitkeep
+/logs/**
+!/logs/**/
+!/logs/**/.gitkeep
+/cache/
+/downloads/
+/storage/
+/gitea/
+
+# Homepage configuration is intentionally kept as a portable template.
+!/config/homepage/*.yaml
+!/config/homepage/custom.css
+!/config/homepage/custom.js
+!/config/homepage/anime-girl.txt
+
+# This optional directory is for media/index files supplied by each operator.
+/Tmw Audiobook Collection/**
+!/Tmw Audiobook Collection/.gitkeep
+
+# Runtime, editor, and operating-system artifacts.
+/media-stack/output*.txt
+**/.cache/
+**/cache/
+**/log/
+**/logs/
+**/temp/
+**/tmp/
+**/__pycache__/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pid
+*.swp
+*.swo
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db
+.vscode/

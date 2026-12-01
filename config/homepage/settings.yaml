@@ -1,0 +1,26 @@
+title: Media Server
+theme: dark
+color: neutral
+
+headerStyle: clean
+
+layout:
+  Media:
+    style: row
+    columns: 3
+
+  Books:
+    style: row
+    columns: 3
+
+  Requests:
+    style: row
+    columns: 3
+
+  Anki:
+    style: row
+    columns: 3
+
+  Tools:
+    style: row
+    columns: 3

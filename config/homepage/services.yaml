@@ -1,0 +1,129 @@
+- Media:
+    - Jellyfin:
+        id: "access--jellyfin--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: jellyfin.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_JELLYFIN_PORT}}"
+        description: Media server
+
+    - Sonarr:
+        id: "access--sonarr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: sonarr.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_SONARR_PORT}}"
+        description: TV series
+
+    - Radarr:
+        id: "access--radarr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: radarr.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_RADARR_PORT}}"
+        description: Movies
+
+    - Bazarr:
+        id: "access--bazarr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: bazarr.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_BAZARR_PORT}}"
+        description: Subtitles
+
+    - TubeSync:
+        id: "access--tubesync--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: tubesync.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_TUBESYNC_PORT}}"
+        description: YouTube sync
+
+    - qBittorrent:
+        id: "access--qbittorrent--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: qbittorrent.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_QBITTORRENT_PORT}}"
+        description: Downloads
+
+    - Prowlarr:
+        id: "access--prowlarr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: prowlarr.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_PROWLARR_PORT}}"
+        description: Indexers
+
+
+- Books:
+    - Kavita:
+        id: "access--kavita--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: kavita.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_KAVITA_PORT}}"
+        description: Books and comics
+
+    - Audiobookshelf:
+        id: "access--audiobookshelf--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: audiobookshelf.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_AUDIOBOOKSHELF_PORT}}"
+        description: Audiobooks
+
+    - Tmw Audiobooks:
+        id: "access--tmw-audiobooks--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-book-music
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_HOMEPAGE_PORT}}/tmw-audiobooks/index.html"
+        description: Tmw Audiobook Collection
+
+    - Shelfarr:
+        id: "access--shelfarr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-bookshelf
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_SHELFARR_PORT}}"
+        description: Book requests
+
+
+
+- Requests:
+    - Seerr:
+        id: "access--seerr--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: seerr.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_SEERR_PORT}}"
+        description: Media requests
+
+
+- Anki:
+    - Anki Desktop:
+        id: "access--anki-desktop--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-cards
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_ANKI_DESKTOP_HTTP_PORT}}"
+        description: Anki Desktop
+
+    - Anki Sync Server:
+        id: "access--anki-sync--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-sync
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_ANKI_SYNC_DASHBOARD_PORT}}"
+        description: Anki synchronization
+
+    - AnkiConnect:
+        id: "access--ankiconnect--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-api
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_ANKI_CONNECT_PORT}}"
+        description: AnkiConnect API
+
+    - Local Audio:
+        id: "access--local-audio--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-volume-high
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_ANKI_LOCALAUDIO_PORT}}"
+        description: Yomichan audio server
+
+
+- Tools:
+    - Syncyomi:
+        id: "access--syncyomi--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-sync
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_SYNCYOMI_PORT}}"
+        description: Manga synchronization
+
+    - Nagare:
+        id: "access--nagare--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-water-outline
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_NAGARE_PORT}}"
+        description: Anki card enrichment
+
+    - Gitea:
+        id: "access--gitea--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: mdi-git
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_GITEA_PORT}}"
+        description: Git repositories
+
+    - Gotify:
+        id: "access--gotify--{{HOMEPAGE_VAR_LOCAL_IP}}"
+        icon: gotify.png
+        href: "http://{{HOMEPAGE_VAR_TAILSCALE_IP}}:{{HOMEPAGE_VAR_GOTIFY_PORT}}"
+        description: Push notifications
