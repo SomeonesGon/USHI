@@ -1,4 +1,4 @@
-# Language Immersion Server
+# USHI - Language Immersion Server
 
 A self-hosted Docker Compose setup for building a personal, language-immersion
 workflow from media that you are authorized to use. It combines media playback,
